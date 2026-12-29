@@ -1,10 +1,10 @@
 name: Dependabot auto-merge
 
-# pull_request_target runs this workflow as defined on the base branch rather than in the PR, so a
-# Dependabot update to .github/workflows cannot change what runs here, and the job's GITHUB_TOKEN can be
-# given write access. The job must never check out or run the PR head: that code would run with the
-# write token.
-on: pull_request_target
+# Not pull_request_target: GitHub blocks that event in public repositories by default, and no secrets are
+# needed. Dependabot's pull_request runs get a read-only GITHUB_TOKEN unless the permissions key raises
+# it, which the job below does. The job must never check out or run the PR head: that code would run
+# with the write token.
+on: pull_request
 
 permissions: {}
 
