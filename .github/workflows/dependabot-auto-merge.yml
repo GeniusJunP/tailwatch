@@ -1,0 +1,34 @@
+name: Dependabot auto-merge
+
+# pull_request_target runs this workflow as defined on the base branch rather than in the PR, so a
+# Dependabot update to .github/workflows cannot change what runs here, and the job's GITHUB_TOKEN can be
+# given write access. The job must never check out or run the PR head: that code would run with the
+# write token.
+on: pull_request_target
+
+permissions: {}
+
+jobs:
+  auto-merge:
+    runs-on: ubuntu-24.04
+    # The actor check skips runs started by anyone else pushing to a Dependabot branch.
+    if: >-
+      github.repository == 'GeniusJunP/tailwatch' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.actor == 'dependabot[bot]'
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - id: metadata
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+      # fetch-metadata only warns and leaves its outputs empty when the PR author or the signature of its
+      # commit is not Dependabot's, so the merge is gated on its output. `--auto` merges only after the
+      # required status checks in the main ruleset pass.
+      - if: steps.metadata.outputs.dependency-names != ''
+        run: |
+          gh pr review --approve "$PR_URL"
+          gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
