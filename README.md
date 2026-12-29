@@ -12,16 +12,19 @@ TailWatch runs Tailscale's userspace `tsnet` inside the app and forwards tailnet
 
 ## Requirements
 
-- Wear OS 3 or later (API 30+). The default build is `armeabi-v7a` only; add `arm64-v8a` in `build.sh` and `android/app/build.gradle.kts` for 64-bit-only watches.
+- Wear OS 3 or later (API 30+). The default build is `armeabi-v7a` only; for 64-bit-only watches, add `arm64-v8a` to `abiFilters` and `android/arm64` to the gomobile `-target` in `android/app/build.gradle.kts`.
 - `adbd` in TCP mode on port 5555. The watch resets this on reboot, so run `adb tcpip 5555` again after each reboot.
-- To build: Go 1.27+, JDK 17, Android SDK Platform 37.2 and NDK 29.0.14206865.
+- To build: Go 1.27+, JDK 21, Android SDK Platform 37.2 and any Android NDK. gomobile uses `ANDROID_NDK_HOME` if set, otherwise the newest compatible NDK in the SDK.
 
 ## Build and install
 
 ```sh
-./build.sh
-adb install -r android/app/build/outputs/apk/release/app-release.apk
+cd android
+./gradlew assembleRelease
+adb install -r app/build/outputs/apk/release/app-release.apk
 ```
+
+The Gradle build compiles the Go code into an AAR with `gomobile bind` first, so it also works from Android Studio.
 
 The APK is signed with your local debug keystore (`~/.android/debug.keystore`). An APK built on another machine has a different signature and cannot update an existing install, and uninstalling also removes the watch's tailnet login.
 
