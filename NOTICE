@@ -1,0 +1,15 @@
+Third-party material
+
+Android robot
+  Used in the app icon and the notification icon
+  (android/app/src/main/res/drawable/ic_launcher_foreground.xml, ic_stat_bridge.xml).
+  The Android robot is reproduced or modified from work created and shared by Google and used
+  according to terms described in the Creative Commons 3.0 Attribution License.
+  https://creativecommons.org/licenses/by/3.0/
+
+Material Symbols
+  Icons play_arrow, stop, arrow_upward, arrow_downward and devices (Rounded, filled),
+  converted to vector drawables (android/app/src/main/res/drawable/ic_*.xml).
+  Copyright Google LLC. Licensed under the Apache License, Version 2.0.
+  https://github.com/google/material-design-icons
+  https://www.apache.org/licenses/LICENSE-2.0

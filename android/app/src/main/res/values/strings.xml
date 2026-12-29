@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TailWatch</string>
+    <string name="description_stopped">ADB over your tailnet</string>
+
+    <string name="state_running">Running</string>
+    <string name="state_starting">Starting</string>
+    <string name="state_needs_login">Needs login</string>
+    <string name="state_needs_approval">Needs approval</string>
+    <string name="state_tailscale_stopped">Tailscale stopped</string>
+    <string name="state_error">Error</string>
+    <string name="state_stopped">Stopped</string>
+    <string name="state_unknown">Unknown</string>
+
+    <string name="action_start">Start</string>
+    <string name="action_stop">Stop</string>
+
+    <string name="label_tx">TX</string>
+    <string name="label_rx">RX</string>
+    <string name="label_clients">Clients</string>
+    <string name="label_derp">DERP</string>
+    <string name="label_iface">Interface</string>
+    <string name="label_ipv6">IPv6</string>
+    <string name="label_login_url">Login URL</string>
+
+</resources>

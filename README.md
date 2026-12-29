@@ -1,0 +1,57 @@
+# TailWatch
+
+A small Wear OS app that makes the watch's ADB reachable over your [Tailscale](https://tailscale.com/) tailnet.
+
+TailWatch runs Tailscale's userspace `tsnet` inside the app and forwards tailnet TCP port 5555 to the watch's local `adbd`. It needs no VPN permission or root, so it also works on watches that cannot run VPN-based Tailscale clients, such as Pixel Watch.
+
+<p align="center">
+  <img src="docs/images/running-top.png" width="200" alt="Running: hostname, tailnet and address" />
+  &nbsp;&nbsp;
+  <img src="docs/images/running-clients.png" width="200" alt="Traffic and connected clients" />
+</p>
+
+## Requirements
+
+- Wear OS 3 or later (API 30+). The default build is `armeabi-v7a` only; add `arm64-v8a` in `build.sh` and `android/app/build.gradle.kts` for 64-bit-only watches.
+- `adbd` in TCP mode on port 5555. The watch resets this on reboot, so run `adb tcpip 5555` again after each reboot.
+- To build: Go 1.27+, JDK 17, Android SDK Platform 37.2 and NDK 29.0.14206865.
+
+## Build and install
+
+```sh
+./build.sh
+adb install -r android/app/build/outputs/apk/release/app-release.apk
+```
+
+The APK is signed with your local debug keystore (`~/.android/debug.keystore`). An APK built on another machine has a different signature and cannot update an existing install, and uninstalling also removes the watch's tailnet login.
+
+## Usage
+
+1. Over a local ADB connection (USB or Wireless debugging), switch `adbd` to TCP:
+
+   ```sh
+   adb tcpip 5555
+   ```
+
+2. Sign in to your tailnet. Either tap **Start** and open the login URL shown on the watch, or, with TailWatch open on the watch, send an auth key:
+
+   ```sh
+   adb shell am broadcast \
+     -a io.github.geniusjunp.tailwatch.PROVISION \
+     -n io.github.geniusjunp.tailwatch/.ProvisionReceiver \
+     --es authkey "tskey-auth-..."
+   ```
+
+   Add `--es hostname my-watch` to choose the tailnet hostname; by default it is derived from the device model.
+
+3. When the watch shows **Running**, connect from any machine on your tailnet:
+
+   ```sh
+   adb connect <watch-tailscale-ip>:5555
+   ```
+
+Each computer still has to be authorized on the watch's ADB prompt as usual. To limit who can reach the watch, allow only TCP 5555 to it in your tailnet ACLs.
+
+## License
+
+[MIT](LICENSE). Attributions for the Android robot and Material Symbols used in the icons are in [NOTICE](NOTICE).
