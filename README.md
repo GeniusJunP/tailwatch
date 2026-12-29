@@ -1,4 +1,4 @@
-# TailWatch
+# <img src="docs/images/icon.svg" width="32" height="32" align="absmiddle" alt="" /> TailWatch
 
 A small Wear OS app that makes the watch's ADB reachable over your [Tailscale](https://tailscale.com/) tailnet.
 
@@ -8,6 +8,8 @@ TailWatch runs Tailscale's userspace `tsnet` inside the app and forwards tailnet
   <img src="docs/images/running-top.png" width="200" alt="Running: hostname, tailnet and address" />
   &nbsp;&nbsp;
   <img src="docs/images/running-clients.png" width="200" alt="Traffic and connected clients" />
+  &nbsp;&nbsp;
+  <img src="docs/images/watchface.png" width="200" alt="Watch face with Ongoing Activity badge" />
 </p>
 
 ## Requirements
